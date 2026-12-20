@@ -1,0 +1,13 @@
+package com.github.jadilson22a.Financas;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class FinancasApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(FinancasApplication.class, args);
+	}
+
+}
