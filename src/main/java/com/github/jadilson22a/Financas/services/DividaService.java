@@ -1,6 +1,7 @@
 package com.github.jadilson22a.Financas.services;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -56,6 +57,10 @@ public class DividaService implements Crud<Divida, Integer> {
 	@Override
 	public List<Divida> buscarTudo() {
 		return repository.findAll();
+	}
+	
+	public Divida buscar(LocalDate dataVencimento, String nome) {
+		return repository.findByVencimentoAndNome(dataVencimento, nome).orElse(null);
 	}
 
 }

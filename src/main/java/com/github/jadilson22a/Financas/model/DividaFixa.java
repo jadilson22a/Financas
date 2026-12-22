@@ -27,7 +27,7 @@ public class DividaFixa {
 	public DividaFixa() {
 	}
 
-	public DividaFixa(String nome, Integer diaVencimento) {
+	public DividaFixa(String nome, Integer diaVencimento, BigDecimal valorPrevisto) {
 		this.nome = nome;
 		
 		if (diaVencimento >= 32 || diaVencimento <= 0) {
@@ -35,6 +35,7 @@ public class DividaFixa {
 		}
 		
 		this.diaVencimento = diaVencimento;
+		this.valorPrevisto = valorPrevisto;
 	}
 	
 	
@@ -47,5 +48,39 @@ public class DividaFixa {
 						LocalDate.now().getMonth(), 
 						this.diaVencimento));
 	}
+
+	public Integer getId() {
+		return id;
+	}
+
+	public void setId(Integer id) {
+		this.id = id;
+	}
+
+	public String getNome() {
+		return nome;
+	}
+
+	public void setNome(String nome) {
+		this.nome = nome;
+	}
+
+	public BigDecimal getValorPrevisto() {
+		return valorPrevisto;
+	}
+
+	public void setValorPrevisto(BigDecimal valorPrevisto) {
+		this.valorPrevisto = valorPrevisto;
+	}
+
+	public Integer getDiaVencimento() {
+		return diaVencimento;
+	}
+
+	public void setDiaVencimento(Integer diaVencimento) {
+		this.diaVencimento = diaVencimento;
+	}
+	
+	
 	
 }
