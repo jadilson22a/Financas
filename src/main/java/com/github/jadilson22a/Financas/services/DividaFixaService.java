@@ -49,7 +49,7 @@ public class DividaFixaService implements Crud<DividaFixa, Integer>{
 		return repository.findAll();
 	}
 	
-	public void criarDivida(DividaFixa dividaFixa) {
+	private void criarDivida(DividaFixa dividaFixa) {
 		Divida divida = dividaFixa.toDivida();
 		
 		if(dividaService.buscar(divida.getVencimento(), divida.getNome()) == null) {
@@ -64,6 +64,10 @@ public class DividaFixaService implements Crud<DividaFixa, Integer>{
 		for(DividaFixa x: dividasFixas) {
 			criarDivida(x);
 		}
+	}
+	
+	public List<DividaFixa> buscarNome(String nome){
+		return repository.findByNome(nome);
 	}
 
 }

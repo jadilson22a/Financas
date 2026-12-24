@@ -2,6 +2,9 @@ package com.github.jadilson22a.Financas.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+
+import com.github.jadilson22a.Financas.entities.DividaFixaSaidaDTO;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -38,7 +41,21 @@ public class DividaFixa {
 		this.valorPrevisto = valorPrevisto;
 	}
 	
-	
+	public DividaFixa(
+			Integer id, 
+			String nome, 
+			BigDecimal valorPrevisto, 
+			Integer diaVencimento) {
+		if (diaVencimento >= 32 || diaVencimento <= 0) {
+			throw new RuntimeException("Insira um dia válido!");
+		}
+		
+		this.id = id;
+		this.nome = nome;
+		this.valorPrevisto = valorPrevisto;
+		this.diaVencimento = diaVencimento;
+	}
+
 	public Divida toDivida() {
 		return new Divida(
 				nome, 
@@ -81,6 +98,8 @@ public class DividaFixa {
 		this.diaVencimento = diaVencimento;
 	}
 	
-	
+	public DividaFixaSaidaDTO toDto() {
+		return new DividaFixaSaidaDTO(id, nome, valorPrevisto, diaVencimento);
+	}
 	
 }
