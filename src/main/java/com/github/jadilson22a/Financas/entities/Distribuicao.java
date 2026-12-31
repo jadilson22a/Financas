@@ -6,8 +6,8 @@ public interface Distribuicao {
 	
 	TipoDistribuicao tipo();
 	
-	Double necessitiesSaldo(BigDecimal valor);
-	Double lifeStyleSaldo(BigDecimal valor);
-	Double futureSaldo(BigDecimal valor);
+	BigDecimal necessitiesSaldo(BigDecimal valor);
+	BigDecimal lifeStyleSaldo(BigDecimal valor);
+	BigDecimal futureSaldo(BigDecimal valor);
 
 }
